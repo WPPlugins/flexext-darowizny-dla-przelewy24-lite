@@ -1,8 +1,9 @@
 <?php
 /**
  * Plugin Name:       FlexExt Darowizny dla Przelewy24 Lite
- * Description:       Szybkie i bezpieczne darowizny dla Przelewy24 (BLIK, karty, szybki przelew). Lekki widżet z trzema stałymi kwotami darowizny (PLN) dla fundacji, zbiórek i twórców.
- * Version:           1.2.1
+ * Plugin URI:        https://flexext.dev/en-gb/product/p24-donations-pro-wordpress
+ * Description:       Collect online donations in Poland via Przelewy24 (BLIK, cards, bank transfer). Szybkie darowizny online dla fundacji, NGO i zbiórek.
+ * Version:           1.2.3
  * Author:            FlexExt
  * Author URI:        https://flexext.dev
  * Text Domain:       flexext-darowizny-dla-przelewy24-lite
@@ -17,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'FEXTL_VERSION', '1.2.1' );
+define( 'FEXTL_VERSION', '1.2.3' );
 define( 'FEXTL_OPTION', 'fextl_settings' );
 define( 'FEXTL_SLUG', 'fextl' );
 define( 'FEXTL_REST_NS', 'fextl/v1' );
@@ -422,8 +423,30 @@ function fextl_shortcode() {
 }
 add_shortcode( 'flexext_lite', 'fextl_shortcode' );
 
-register_activation_hook( __FILE__, function() {
+/**
+ * Register suggested privacy policy content for GDPR transparency.
+ */
+function fextl_add_privacy_policy_content() {
+    if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+        return;
+    }
+    $content = sprintf(
+        '<p>%s</p>',
+        esc_html__( 'When a visitor initiates a donation through the Przelewy24 donation widget, transaction parameters (amount, currency, session identifier, and description) are transmitted directly to PayPro SA (Przelewy24) to process the payment.', 'flexext-darowizny-dla-przelewy24-lite' )
+    );
+    wp_add_privacy_policy_content(
+        __( 'FlexExt Darowizny dla Przelewy24 Lite', 'flexext-darowizny-dla-przelewy24-lite' ),
+        wp_kses_post( $content )
+    );
+}
+add_action( 'admin_init', 'fextl_add_privacy_policy_content' );
+
+/**
+ * Initialize default plugin options upon activation.
+ */
+function fextl_activate() {
     if ( ! get_option( FEXTL_OPTION ) ) {
         add_option( FEXTL_OPTION, fextl_defaults() );
     }
-} );
+}
+register_activation_hook( __FILE__, 'fextl_activate' );

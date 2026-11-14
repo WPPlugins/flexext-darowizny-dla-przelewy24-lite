@@ -1,21 +1,21 @@
 === FlexExt Darowizny dla Przelewy24 Lite ===
 Contributors: flexext
 Donate link: https://flexext.dev
-Tags: darowizna, darowizny, przelewy24, blik, fundacja
+Tags: darowizna, darowizny, przelewy24, fundacja, zbiorka
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Szybkie darowizny online w Polsce przez Przelewy24 (BLIK, karty, szybki przelew). Lekki widżet dla fundacji, stowarzyszeń i twórców.
+Collect online donations in Poland via Przelewy24 (BLIK, cards, bank transfer). Szybkie darowizny online dla fundacji, NGO i zbiórek.
 
 == Description ==
 
-**FlexExt Darowizny dla Przelewy24 Lite** to lekka, bezpieczna i dostępna cyfrowo wtyczka WordPress stworzona do zbierania **darowizn i wpłat online** w Polsce za pośrednictwem oficjalnej bramki płatniczej **Przelewy24 (PayPro SA)**.
+**FlexExt Darowizny dla Przelewy24 Lite** to lekka, bezpieczna i dostępna cyfrowo wtyczka WordPress stworzona do zbierania wpłat online (**darowizna** / **darowizny**) w Polsce za pośrednictwem oficjalnej bramki płatniczej **Przelewy24** (PayPro SA). Każda **fundacja**, stowarzyszenie, organizacja NGO oraz **zbiorka** (zbiórka charytatywna) może przyjmować szybkie wpłaty bez prowizji pośredników.
 
-Zaprojektowana specjalnie dla polskich organizacji pozarządowych (NGO), **fundacji**, **stowarzyszeń**, parafii, zbiórek charytatywnych, twórców internetowych oraz projektów open-source. Odwiedzający mogą przekazać wsparcie błyskawicznie za pomocą najpopularniejszych metod płatności w Polsce: **BLIK**, szybkich przelewów online (pay-by-link ze wszystkich polskich banków) oraz kart płatniczych (Visa, Mastercard, Apple Pay, Google Pay).
+Zaprojektowana specjalnie dla polskich organizacji pozarządowych (NGO), fundacji, stowarzyszeń, parafii, zbiórek charytatywnych, twórców internetowych oraz projektów open-source. Odwiedzający mogą przekazać wsparcie błyskawicznie za pomocą najpopularniejszych metod płatności w Polsce: **BLIK**, szybkich przelewów online (pay-by-link ze wszystkich polskich banków) oraz kart płatniczych (Visa, Mastercard, Apple Pay, Google Pay).
 
 Darczyńca wybiera jeden z trzech skonfigurowanych progów kwotowych w polskich złotych (PLN) i jednym kliknięciem przechodzi bezpośrednio do bezpiecznej płatności Przelewy24.
 
@@ -28,6 +28,12 @@ Darczyńca wybiera jeden z trzech skonfigurowanych progów kwotowych w polskich 
 * **Pełna dostępność cyfrowa (WCAG 2.1 AA):** Wysoki kontrast kolorów, pełna obsługa klawiatury (wyraźny focus) oraz semantyczne atrybuty ARIA.
 * **Tryb testowy (Sandbox):** Wbudowana obsługa środowiska testowego Przelewy24 Sandbox pozwala przetestować cały proces wpłaty przed uruchomieniem zbiórki na żywo.
 * **Prosty Shortcode:** Osadź widżet darowizn na dowolnej stronie, we wpisie lub w sekcji za pomocą krótkiego kodu `[flexext_lite]`.
+
+### Kompatybilność / Works With
+
+Works with WordPress Gutenberg Block Editor, Classic Editor, Elementor, Divi, Kadence, Astra, and GeneratePress via the `[flexext_lite]` shortcode, and integrates directly with the official Przelewy24 REST API without requiring WooCommerce.
+
+Wtyczka współpracuje z edytorem blokowym WordPress Gutenberg, Edytorem Klasycznym, kreatorami Elementor, Divi, Astra oraz GeneratePress (bez konieczności instalowania ciężkiego sklepu WooCommerce).
 
 ### Potrzebujesz większych możliwości? Sprawdź wersję FlexExt PRO
 
@@ -45,28 +51,25 @@ Dla rozbudowanych kampanii zbiórkowych odwiedź [stronę FlexExt Darowizny Prze
 
 **FlexExt Darowizny dla Przelewy24 Lite** is a lightweight, secure, and accessible WordPress donation plugin built for collecting online donations (**darowizna / darowizny**) in Poland through the **Przelewy24 (PayPro SA)** payment gateway.
 
-Designed for Polish non-profit organizations, foundations (**fundacje**), associations (**stowarzyszenia**), charities, parishes, content creators, and open-source projects. Visitors can donate instantly using Poland's most popular payment methods: **BLIK**, fast online bank transfers (pay-by-link), and credit/debit cards (Visa, Mastercard).
+Designed for Polish non-profit organizations, foundations (**fundacja**), associations (**stowarzyszenia**), charities, fundraising campaigns (**zbiorka**), content creators, and open-source projects. Visitors can donate instantly using Poland's most popular payment methods: **BLIK**, fast online bank transfers (pay-by-link), and credit/debit cards (Visa, Mastercard).
 
 * **0% Platform Fees:** 100% of donation funds go directly to your Przelewy24 merchant account.
 * **3 Configurable Fixed Amounts:** Set three preset donation tiers in Polish Zloty (PLN).
+* **Works With Any WordPress Theme or Builder:** Compatible with WordPress Gutenberg Block Editor, Classic Editor, Elementor, and Divi — standalone without WooCommerce.
 * **Accessible (WCAG 2.1 AA) & Lightweight:** Local rendering with zero tracking scripts.
-* **Sandbox Mode:** Test transactions via `sandbox.przelewy24.pl` before going live.
 * **Easy Shortcode:** Place `[flexext_lite]` on any page or post.
 
 == External Services ==
 
-Wtyczka komunikuje się bezpośrednio z bramką płatniczą **Przelewy24** (prowadzoną przez PayPro SA, ul. Pastelowa 8, 60-198 Poznań) w celu rejestracji i procesowania transakcji płatniczej w momencie kliknięcia przycisku wpłaty przez darczyńcę.
+Wtyczka komunikuje się bezpośrednio z bramką płatniczą **Przelewy24** (prowadzoną przez PayPro SA, ul. Pastelowa 8, 60-198 Poznań) w celu rejestracji i procesowania transakcji płatniczej wyłącznie w momencie kliknięcia przycisku wpłaty przez darczyńcę.
 
-This plugin communicates directly with the **Przelewy24 Payment Gateway** (operated by PayPro SA, ul. Pastelowa 8, 60-198 Poznań, Poland) to register and process payment transactions when a donor submits a donation:
+This plugin communicates directly with the **Przelewy24 Payment Gateway** (operated by PayPro SA, ul. Pastelowa 8, 60-198 Poznań, Poland) to register and process payment transactions only when a donor clicks a donation amount button:
 * **Dostawca usługi / Service Provider:** PayPro SA (Przelewy24)
 * **Wykorzystywane adresy API / Endpoints Used:**
   * Produkcja / Production: `https://secure.przelewy24.pl/api/v1/transaction/register`
   * Testy / Sandbox Testing: `https://sandbox.przelewy24.pl/api/v1/transaction/register`
 * **Przesyłane dane / Data Transmitted:** ID sprzedawcy (Merchant ID), POS ID, identyfikator sesji transakcji (session ID), kwota darowizny, waluta (PLN), opis darowizny, kod języka oraz adres e-mail konta sprzedawcy.
-* **Regulamin usługi / Przelewy24 Terms of Service:** [Regulamin Przelewy24](https://www.przelewy24.pl/regulamin)
-* **Polityka prywatności / Przelewy24 Privacy Policy:** [Obowiązek informacyjny RODO Przelewy24](https://www.przelewy24.pl/obowiazek-informacyjny-rodo-platnicy)
-
-Żadne dane osobowe odwiedzających ani klucze płatności nie są wysyłane do serwerów flexext.dev ani innych podmiotów trzecich. Wszystkie zapytania API odbywają się bezpośrednio między Twoim serwerem a PayPro SA. (No personal visitor data or payment credentials are sent to flexext.dev or any other third-party servers.)
+* This service is provided by "PayPro SA (Przelewy24)": [terms of use](https://www.przelewy24.pl/regulamin), [privacy policy](https://www.przelewy24.pl/obowiazek-informacyjny-rodo-platnicy).
 
 == Installation ==
 
@@ -79,40 +82,44 @@ This plugin communicates directly with the **Przelewy24 Payment Gateway** (opera
 
 == Frequently Asked Questions ==
 
-= Czy potrzebuję konta sprzedawcy w Przelewy24? (Do I need a Przelewy24 merchant account?) =
+= Czy potrzebuję konta sprzedawcy w Przelewy24 / Do I need a Przelewy24 merchant account? =
 Tak. Aby przyjmować darowizny, potrzebujesz aktywnego konta w serwisie Przelewy24 (PayPro SA) lub bezpłatnego konta testowego Przelewy24 Sandbox do testów.
 
-= Czy wtyczka pobiera prowizję od darowizn? (Does the plugin charge any transaction fees?) =
+= Czy wtyczka pobiera prowizję od darowizn / Does the plugin charge any transaction fees? =
 Nie. Wtyczka FlexExt pobiera 0% prowizji. Rozliczasz się wyłącznie bezpośrednio z operatorem Przelewy24 zgodnie ze swoją tabelą opłat.
 
-= Czy darczyńcy mogą wpłacać przez BLIK? (Can donors pay using BLIK?) =
+= Czy darczyńcy mogą wpłacać przez BLIK / Can donors pay using BLIK? =
 Tak! Bramka Przelewy24 natywnie obsługuje szybkie płatności BLIK, przelewy online z polskich banków oraz karty płatnicze.
 
-= Gdzie znajdę Merchant ID, klucz CRC oraz klucz do raportów (API)? =
+= Gdzie znajdę Merchant ID, klucz CRC oraz klucz do raportów API? =
 Zaloguj się do swojego panelu Przelewy24 i przejdź do zakładki **Moje konto > Dane konta** — tam skopiujesz ID Sprzedawcy (Merchant ID), Klucz do CRC oraz Klucz do raportów (API).
 
 = Jak przetestować płatności przed uruchomieniem zbiórki? =
 Włącz opcję **Tryb testowy (Sandbox)** w ustawieniach wtyczki i wprowadź dane ze swojego konta testowego Przelewy24 Sandbox.
 
-= Czy mogę zmienić 3 domyślne kwoty darowizn? =
-Tak, w ustawieniach wtyczki (**P24 Darowizny**) możesz wpisać dowolne 3 kwoty w PLN (np. 20, 50, 100).
+= Czy widżet działa z edytorem Gutenberg i Elementor bez WooCommerce? =
+Tak, widżet `[flexext_lite]` działa samodzielnie w edytorze blokowym Gutenberg, Edytorze Klasycznym, Elementorze oraz Divi i nie wymaga instalacji WooCommerce.
 
 == Changelog ==
 
+= 1.2.3 =
+* Added WordPress Privacy Policy guide helper (`wp_add_privacy_policy_content`) and official `Plugin URI` header.
+* Improved readme structure, editor compatibility documentation, tag alignment, and FAQ question formatting for directory search and AI assistant readiness.
+
+= 1.2.2 =
+* External services documentation links formatted per WordPress.org Plugin Directory guidelines.
+
 = 1.2.1 =
-* Dodano dwujęzyczny opis PL/EN w pliku readme.txt oraz pełne polskie tłumaczenia interfejsu (pl_PL.po, pl_PL.mo, pl_PL.l10n.php).
-* Zmieniono nazwę i slug wtyczki na "FlexExt Darowizny dla Przelewy24 Lite" (flexext-darowizny-dla-przelewy24-lite) zgodnie z wytycznymi katalogu WordPress.org.
-* Usunięto link w stopce widżetu zgodnie z punktem 10 wytycznych WordPress.org.
-* Ujednolicono domenę tekstową we wszystkich funkcjach tłumaczeń.
+* Added bilingual PL/EN readme documentation and unified text domain across all translation calls.
+* Updated plugin display name and slug to "FlexExt Darowizny dla Przelewy24 Lite" (`flexext-darowizny-dla-przelewy24-lite`).
+* Removed frontend attribution link per WordPress.org Plugin Directory Guideline 10.
 
 = 1.2.0 =
-* Pełna zgodność z audytem WordPress.org Plugin Check (PCP).
-* 100% lokalne renderowanie widżetu oraz wydzielenie zasobów do widget.css i widget.js.
-* Dostępność cyfrowa zgodna ze standardem WCAG 2.1 AA.
-* Dokumentacja zewnętrznej usługi Przelewy24 (PayPro SA).
+* Full WordPress.org Plugin Check (PCP) audit compliance and local CSS/JS asset modularization.
+* Enhanced digital accessibility with WCAG 2.1 AA contrast and keyboard focus states.
 
 = 1.1.1 =
-* Aktualizacja polskich tłumaczeń.
+* Updated Polish translation strings.
 
 = 1.0.0 =
-* Pierwsze wydanie publiczne.
+* Initial public release.
