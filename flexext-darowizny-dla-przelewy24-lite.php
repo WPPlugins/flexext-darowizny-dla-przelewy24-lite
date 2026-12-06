@@ -3,7 +3,7 @@
  * Plugin Name:       FlexExt Darowizny dla Przelewy24 Lite
  * Plugin URI:        https://flexext.dev/en-gb/product/p24-donations-pro-wordpress
  * Description:       Collect online donations in Poland via Przelewy24 (BLIK, cards, bank transfer). Szybkie darowizny online dla fundacji, NGO i zbiórek.
- * Version:           1.2.4
+ * Version:           1.2.5
  * Author:            FlexExt
  * Author URI:        https://flexext.dev
  * Text Domain:       flexext-darowizny-dla-przelewy24-lite
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'FEXTL_VERSION', '1.2.4' );
+define( 'FEXTL_VERSION', '1.2.5' );
 define( 'FEXTL_OPTION', 'fextl_settings' );
 define( 'FEXTL_SLUG', 'fextl' );
 define( 'FEXTL_REST_NS', 'fextl/v1' );
@@ -87,6 +87,13 @@ function fextl_enqueue_admin_assets( $hook_suffix ) {
         FEXTL_PLUGIN_URL . 'assets/css/admin.css',
         [],
         FEXTL_VERSION
+    );
+    wp_enqueue_script(
+        'fextl-admin-countdown',
+        FEXTL_PLUGIN_URL . 'assets/js/admin-countdown.js',
+        [],
+        FEXTL_VERSION,
+        true
     );
 }
 add_action( 'admin_enqueue_scripts', 'fextl_enqueue_admin_assets' );
@@ -220,7 +227,7 @@ function fextl_render_admin_page() {
                 <?php esc_html_e( 'Unlock custom donor amounts, multi-currency (PLN/EUR/USD/GBP), live fundraising goal progress bars, BLIK Level-0 on-site, floating widget, PDF receipts, and a public Donor Wall.', 'flexext-darowizny-dla-przelewy24-lite' ); ?>
             </div>
             <div class="fextl-pro-cta-box">
-                <span class="fextl-coupon-pill"><?php esc_html_e( 'Free-user code UPGRADE15 = 15% OFF', 'flexext-darowizny-dla-przelewy24-lite' ); ?></span>
+                <span class="fextl-coupon-pill" data-flx-deadline="2026-12-31T23:59:59Z">&#9203; <?php esc_html_e( 'Code UPGRADE15 = 15% OFF · Valid until Dec 31, 2026 · ', 'flexext-darowizny-dla-przelewy24-lite' ); ?><span class="flx-cd-timer" style="font-variant-numeric:tabular-nums;"></span></span>
                 <a href="<?php echo esc_url( FEXTL_UPGRADE_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button fextl-btn-pro">
                     <?php esc_html_e( 'Explore PRO Edition (-15%)', 'flexext-darowizny-dla-przelewy24-lite' ); ?> &rarr;
                 </a>

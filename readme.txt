@@ -5,7 +5,7 @@ Tags: darowizna, darowizny, przelewy24, fundacja, zbiorka
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ Włącz opcję **Tryb testowy (Sandbox)** w ustawieniach wtyczki i wprowadź dan
 Tak, widżet `[flexext_lite]` działa samodzielnie w edytorze blokowym Gutenberg, Edytorze Klasycznym, Elementorze oraz Divi i nie wymaga instalacji WooCommerce.
 
 == Changelog ==
+
+= 1.2.5 =
+* Added live Year-End countdown (valid until Dec 31, 2026) to the optional UPGRADE15 promo badge, added Settings quick link on Plugins list, and added WordPress settings_errors() feedback after saving.
 
 = 1.2.4 =
 * Added dedicated enqueued admin stylesheet (WCAG 2.2 AA), Rate 5-Stars & Buy Us a Coffee support bar, enhanced Upgrade to PRO banner with exclusive UPGRADE15 discount, and Plugins row meta links.
