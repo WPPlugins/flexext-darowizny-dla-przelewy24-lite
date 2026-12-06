@@ -3,7 +3,7 @@
  * Plugin Name:       FlexExt Darowizny dla Przelewy24 Lite
  * Plugin URI:        https://flexext.dev/en-gb/product/p24-donations-pro-wordpress
  * Description:       Collect online donations in Poland via Przelewy24 (BLIK, cards, bank transfer). Szybkie darowizny online dla fundacji, NGO i zbiórek.
- * Version:           1.2.3
+ * Version:           1.2.4
  * Author:            FlexExt
  * Author URI:        https://flexext.dev
  * Text Domain:       flexext-darowizny-dla-przelewy24-lite
@@ -18,11 +18,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'FEXTL_VERSION', '1.2.3' );
+define( 'FEXTL_VERSION', '1.2.4' );
 define( 'FEXTL_OPTION', 'fextl_settings' );
 define( 'FEXTL_SLUG', 'fextl' );
 define( 'FEXTL_REST_NS', 'fextl/v1' );
-define( 'FEXTL_UPGRADE_URL', 'https://flexext.dev/en-gb/product/p24-donations-pro-wordpress?utm_source=wp-plugin&utm_medium=admin-cta&utm_campaign=p24-lite' );
+define( 'FEXTL_UPGRADE_URL', 'https://flexext.dev/go/pro/flexext-darowizny-dla-przelewy24-lite' );
 define( 'FEXTL_P24_LIVE_URL', 'https://secure.przelewy24.pl' );
 define( 'FEXTL_P24_SANDBOX_URL', 'https://sandbox.przelewy24.pl' );
 define( 'FEXTL_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
@@ -72,6 +72,55 @@ function fextl_admin_menu() {
     );
 }
 add_action( 'admin_menu', 'fextl_admin_menu' );
+
+/**
+ * Enqueue admin CSS strictly on this plugin's settings page.
+ *
+ * @param string $hook_suffix Current admin page hook suffix.
+ */
+function fextl_enqueue_admin_assets( $hook_suffix ) {
+    if ( 'toplevel_page_' . FEXTL_SLUG !== $hook_suffix ) {
+        return;
+    }
+    wp_enqueue_style(
+        'fextl-admin',
+        FEXTL_PLUGIN_URL . 'assets/css/admin.css',
+        [],
+        FEXTL_VERSION
+    );
+}
+add_action( 'admin_enqueue_scripts', 'fextl_enqueue_admin_assets' );
+
+/**
+ * Add quick Settings action link on the Plugins list screen.
+ *
+ * @param array $links Existing plugin action links.
+ * @return array
+ */
+function fextl_plugin_action_links( $links ) {
+    $settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=' . FEXTL_SLUG ) ) . '">' . esc_html__( 'Settings', 'flexext-darowizny-dla-przelewy24-lite' ) . '</a>';
+    array_unshift( $links, $settings_link );
+    return $links;
+}
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'fextl_plugin_action_links' );
+
+/**
+ * Add Rate 5-Star, Buy a Coffee, and PRO links on the Plugins list screen.
+ *
+ * @param array  $links Existing row meta links.
+ * @param string $file  Current plugin file basename.
+ * @return array
+ */
+function fextl_plugin_row_meta( $links, $file ) {
+    if ( plugin_basename( __FILE__ ) !== $file ) {
+        return $links;
+    }
+    $links[] = '<a href="' . esc_url( 'https://wordpress.org/support/plugin/flexext-darowizny-dla-przelewy24-lite/reviews/#new-post' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( '★★★★★ Rate 5 Stars', 'flexext-darowizny-dla-przelewy24-lite' ) . '</a>';
+    $links[] = '<a href="' . esc_url( 'https://flexext.dev/coffee?plugin=flexext-darowizny-dla-przelewy24-lite' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Buy Us a Coffee', 'flexext-darowizny-dla-przelewy24-lite' ) . '</a>';
+    $links[] = '<a href="' . esc_url( FEXTL_UPGRADE_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Upgrade to PRO (-15%)', 'flexext-darowizny-dla-przelewy24-lite' ) . '</a>';
+    return $links;
+}
+add_filter( 'plugin_row_meta', 'fextl_plugin_row_meta', 10, 2 );
 
 /**
  * Register settings in WordPress settings API.
@@ -129,12 +178,58 @@ function fextl_render_admin_page() {
 
     $s = fextl_get_settings();
     ?>
-    <div class="wrap">
-        <h1><?php echo esc_html( get_admin_page_title() ); ?> <span style="font-size:13px;font-weight:400;color:#64748b">v<?php echo esc_html( FEXTL_VERSION ); ?> Lite</span></h1>
+    <div class="wrap fextl-admin-wrap">
+        <div class="fextl-admin-header">
+            <div>
+                <h1>
+                    <?php echo esc_html( get_admin_page_title() ); ?>
+                    <span class="fextl-ver-badge">v<?php echo esc_html( FEXTL_VERSION ); ?> Lite</span>
+                </h1>
+                <p class="fextl-admin-subtitle"><?php esc_html_e( 'Accept fast online donations via Przelewy24 (BLIK, cards, Polish bank transfers) with 0% middleman fees.', 'flexext-darowizny-dla-przelewy24-lite' ); ?></p>
+            </div>
+            <div>
+                <a href="<?php echo esc_url( FEXTL_UPGRADE_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button fextl-btn-pro">
+                    <?php esc_html_e( 'Upgrade to PRO (-15%)', 'flexext-darowizny-dla-przelewy24-lite' ); ?> &rarr;
+                </a>
+            </div>
+        </div>
+        <hr class="wp-header-end">
+        <?php settings_errors(); ?>
 
-        <div style="background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:16px 20px;margin:16px 0;max-width:760px">
-            <h2 style="margin-top:0;font-size:16px"><?php esc_html_e( 'How to add the widget to your site', 'flexext-darowizny-dla-przelewy24-lite' ); ?></h2>
-            <ol style="margin:0;padding-left:20px;line-height:1.7">
+        <div class="fextl-support-bar" role="region" aria-label="<?php echo esc_attr__( 'Rate or support this free plugin', 'flexext-darowizny-dla-przelewy24-lite' ); ?>">
+            <div class="fextl-support-copy">
+                <strong><?php esc_html_e( 'Enjoying FlexExt P24 Donations Lite?', 'flexext-darowizny-dla-przelewy24-lite' ); ?></strong>
+                <span><?php esc_html_e( 'A quick 30-second 5-star review on WordPress.org helps foundations and creators discover this free plugin — or buy us a coffee ($5 / $10) to fund updates.', 'flexext-darowizny-dla-przelewy24-lite' ); ?></span>
+            </div>
+            <div class="fextl-support-actions">
+                <a href="<?php echo esc_url( 'https://wordpress.org/support/plugin/flexext-darowizny-dla-przelewy24-lite/reviews/#new-post' ); ?>" target="_blank" rel="noopener noreferrer" class="button fextl-btn-rate">
+                    &#9733;&#9733;&#9733;&#9733;&#9733; <?php esc_html_e( 'Rate 5 Stars', 'flexext-darowizny-dla-przelewy24-lite' ); ?>
+                </a>
+                <a href="<?php echo esc_url( 'https://flexext.dev/coffee?plugin=flexext-darowizny-dla-przelewy24-lite' ); ?>" target="_blank" rel="noopener noreferrer" class="button fextl-btn-coffee">
+                    &#9749; <?php esc_html_e( 'Buy a Coffee ($5 / $10)', 'flexext-darowizny-dla-przelewy24-lite' ); ?>
+                </a>
+                <a href="<?php echo esc_url( 'https://flexext.dev/go/support/flexext-darowizny-dla-przelewy24-lite' ); ?>" target="_blank" rel="noopener noreferrer" class="button fextl-btn-help">
+                    <?php esc_html_e( 'Need Help?', 'flexext-darowizny-dla-przelewy24-lite' ); ?>
+                </a>
+            </div>
+        </div>
+
+        <div class="fextl-pro-banner">
+            <div class="fextl-pro-copy">
+                <strong><?php esc_html_e( 'Upgrade to FlexExt P24 Donations PRO ($35)', 'flexext-darowizny-dla-przelewy24-lite' ); ?></strong>
+                <?php esc_html_e( 'Unlock custom donor amounts, multi-currency (PLN/EUR/USD/GBP), live fundraising goal progress bars, BLIK Level-0 on-site, floating widget, PDF receipts, and a public Donor Wall.', 'flexext-darowizny-dla-przelewy24-lite' ); ?>
+            </div>
+            <div class="fextl-pro-cta-box">
+                <span class="fextl-coupon-pill"><?php esc_html_e( 'Free-user code UPGRADE15 = 15% OFF', 'flexext-darowizny-dla-przelewy24-lite' ); ?></span>
+                <a href="<?php echo esc_url( FEXTL_UPGRADE_URL ); ?>" target="_blank" rel="noopener noreferrer" class="button fextl-btn-pro">
+                    <?php esc_html_e( 'Explore PRO Edition (-15%)', 'flexext-darowizny-dla-przelewy24-lite' ); ?> &rarr;
+                </a>
+            </div>
+        </div>
+
+        <div class="fextl-card">
+            <h2><?php esc_html_e( 'How to add the widget to your site', 'flexext-darowizny-dla-przelewy24-lite' ); ?></h2>
+            <ol class="fextl-steps-list">
                 <li><?php esc_html_e( 'Fill in the Przelewy24 credentials below and enable the widget.', 'flexext-darowizny-dla-przelewy24-lite' ); ?></li>
                 <li><?php esc_html_e( 'Edit any page or post where you want the donation buttons to appear.', 'flexext-darowizny-dla-przelewy24-lite' ); ?></li>
                 <li>
@@ -145,14 +240,10 @@ function fextl_render_admin_page() {
                 </li>
                 <li><?php esc_html_e( 'Publish or update the page. The widget will appear where you placed the shortcode.', 'flexext-darowizny-dla-przelewy24-lite' ); ?></li>
             </ol>
-            <p style="margin:10px 0 0;color:#64748b"><?php esc_html_e( 'You can place the shortcode on multiple pages; it will always use the settings configured here.', 'flexext-darowizny-dla-przelewy24-lite' ); ?></p>
+            <p class="fextl-muted"><?php esc_html_e( 'You can place the shortcode on multiple pages; it will always use the settings configured here.', 'flexext-darowizny-dla-przelewy24-lite' ); ?></p>
         </div>
 
-        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:14px 18px;margin:16px 0;max-width:760px">
-            <strong style="color:#166534"><?php esc_html_e( 'Want custom amounts, multiple currencies, your own logo and colors, a floating widget, and a public donor list?', 'flexext-darowizny-dla-przelewy24-lite' ); ?></strong>
-            <p style="margin:6px 0 0"><a href="<?php echo esc_url( FEXTL_UPGRADE_URL ); ?>" target="_blank" rel="noopener noreferrer" style="font-weight:600;color:#15803d"><?php esc_html_e( 'Upgrade to FlexExt PRO', 'flexext-darowizny-dla-przelewy24-lite' ); ?> &rarr;</a></p>
-        </div>
-
+        <div class="fextl-card">
         <form method="post" action="options.php">
             <?php settings_fields( 'fextl_group' ); ?>
 
@@ -212,17 +303,17 @@ function fextl_render_admin_page() {
                 <tr>
                     <th scope="row"><?php esc_html_e( 'Donation amounts (PLN)', 'flexext-darowizny-dla-przelewy24-lite' ); ?></th>
                     <td>
-                        <label style="margin-right:12px">
+                        <label class="fextl-amt-label">
                             <?php esc_html_e( 'Amount 1 (PLN)', 'flexext-darowizny-dla-przelewy24-lite' ); ?>:
-                            <input type="text" style="width:70px" name="<?php echo esc_attr( FEXTL_OPTION ); ?>[amount_1]" value="<?php echo esc_attr( $s['amount_1'] ); ?>">
+                            <input type="text" class="fextl-amt-input" name="<?php echo esc_attr( FEXTL_OPTION ); ?>[amount_1]" value="<?php echo esc_attr( $s['amount_1'] ); ?>">
                         </label>
-                        <label style="margin-right:12px">
+                        <label class="fextl-amt-label">
                             <?php esc_html_e( 'Amount 2 (PLN)', 'flexext-darowizny-dla-przelewy24-lite' ); ?>:
-                            <input type="text" style="width:70px" name="<?php echo esc_attr( FEXTL_OPTION ); ?>[amount_2]" value="<?php echo esc_attr( $s['amount_2'] ); ?>">
+                            <input type="text" class="fextl-amt-input" name="<?php echo esc_attr( FEXTL_OPTION ); ?>[amount_2]" value="<?php echo esc_attr( $s['amount_2'] ); ?>">
                         </label>
                         <label>
                             <?php esc_html_e( 'Amount 3 (PLN)', 'flexext-darowizny-dla-przelewy24-lite' ); ?>:
-                            <input type="text" style="width:70px" name="<?php echo esc_attr( FEXTL_OPTION ); ?>[amount_3]" value="<?php echo esc_attr( $s['amount_3'] ); ?>">
+                            <input type="text" class="fextl-amt-input" name="<?php echo esc_attr( FEXTL_OPTION ); ?>[amount_3]" value="<?php echo esc_attr( $s['amount_3'] ); ?>">
                         </label>
                     </td>
                 </tr>
@@ -242,6 +333,14 @@ function fextl_render_admin_page() {
 
             <?php submit_button( __( 'Save settings', 'flexext-darowizny-dla-przelewy24-lite' ) ); ?>
         </form>
+        </div>
+
+        <div class="fextl-ecosystem-bar">
+            <span><strong><?php esc_html_e( 'More Free WordPress Plugins by FlexExt:', 'flexext-darowizny-dla-przelewy24-lite' ); ?></strong></span>
+            <a href="<?php echo esc_url( 'https://flexext.dev/go/more/flexext-darowizny-dla-przelewy24-lite' ); ?>" target="_blank" rel="noopener noreferrer">
+                <?php esc_html_e( 'Company Lookup GUS • AI SEO /llms.txt • WCAG/EAA Guard • Event Tickets QR', 'flexext-darowizny-dla-przelewy24-lite' ); ?> &rarr;
+            </a>
+        </div>
     </div>
     <?php
 }

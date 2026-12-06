@@ -1,11 +1,11 @@
 === FlexExt Darowizny dla Przelewy24 Lite ===
 Contributors: flexext
-Donate link: https://flexext.dev
+Donate link: https://flexext.dev/coffee?plugin=flexext-darowizny-dla-przelewy24-lite
 Tags: darowizna, darowizny, przelewy24, fundacja, zbiorka
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ Włącz opcję **Tryb testowy (Sandbox)** w ustawieniach wtyczki i wprowadź dan
 Tak, widżet `[flexext_lite]` działa samodzielnie w edytorze blokowym Gutenberg, Edytorze Klasycznym, Elementorze oraz Divi i nie wymaga instalacji WooCommerce.
 
 == Changelog ==
+
+= 1.2.4 =
+* Added dedicated enqueued admin stylesheet (WCAG 2.2 AA), Rate 5-Stars & Buy Us a Coffee support bar, enhanced Upgrade to PRO banner with exclusive UPGRADE15 discount, and Plugins row meta links.
 
 = 1.2.3 =
 * Added WordPress Privacy Policy guide helper (`wp_add_privacy_policy_content`) and official `Plugin URI` header.
